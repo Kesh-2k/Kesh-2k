@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="140" viewBox="0 0 1000 140">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+<style>
+.n{font:800 38px 'Segoe UI',Ubuntu,sans-serif;fill:url(#g)}
+.k{font:14px 'Courier New',monospace;fill:#94a3b8}
+.r{opacity:0;animation:in .7s ease-out forwards}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<rect x="1" y="1" width="998" height="138" rx="16" fill="#0a0d12" stroke="#263040"/>
+<g class="r" style="animation-delay:0.2s"><text x="125" y="70" text-anchor="middle" class="n">16</text><text x="125" y="100" text-anchor="middle" class="k">containers em produção</text></g><g class="r" style="animation-delay:0.4s"><text x="375" y="70" text-anchor="middle" class="n">7</text><text x="375" y="100" text-anchor="middle" class="k">apps publicados</text></g><line x1="250" y1="34" x2="250" y2="108" stroke="#263040"/><g class="r" style="animation-delay:0.6s"><text x="625" y="70" text-anchor="middle" class="n">3</text><text x="625" y="100" text-anchor="middle" class="k">cópias de backup</text></g><line x1="500" y1="34" x2="500" y2="108" stroke="#263040"/><g class="r" style="animation-delay:0.8s"><text x="875" y="70" text-anchor="middle" class="n">2 min</text><text x="875" y="100" text-anchor="middle" class="k">vigia do failover na AWS</text></g><line x1="750" y1="34" x2="750" y2="108" stroke="#263040"/>
+</svg>
