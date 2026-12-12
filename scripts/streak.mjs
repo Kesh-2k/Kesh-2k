@@ -51,12 +51,12 @@ const current = run.len ? run : { len: 0, start: today, end: today };
 
 const fmt = (iso, year) => {
   const d = new Date(`${iso}T12:00:00Z`);
-  return new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' }).format(d);
+  return new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' }).format(d);
 };
 const range = (r) => (r.start === r.end ? fmt(r.start) : `${fmt(r.start)} - ${fmt(r.end)}`);
-const n = (x) => x.toLocaleString('pt-BR');
+const n = (x) => x.toLocaleString('en-US');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const stamp = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: TZ }).format(new Date());
+const stamp = new Intl.DateTimeFormat('en-US', { dateStyle: 'short', timeStyle: 'short', timeZone: TZ }).format(new Date());
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" font-family="Segoe UI, Ubuntu, sans-serif">
   <style>@keyframes f{from{opacity:0}to{opacity:1}} .a{animation:f .6s ease-in-out forwards;opacity:0}</style>
@@ -65,7 +65,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" vi
   <line x1="330" y1="28" x2="330" y2="170" stroke="#e4e2e2" stroke-width="1" vector-effect="non-scaling-stroke"/>
   <g text-anchor="middle">
     <text class="a" x="82.5" y="79" fill="#fefefe" font-size="28" font-weight="700" style="animation-delay:.6s">${n(total)}</text>
-    <text class="a" x="82.5" y="115" fill="#fefefe" font-size="14" style="animation-delay:.7s">Total de Contribuições</text>
+    <text class="a" x="82.5" y="115" fill="#fefefe" font-size="14" style="animation-delay:.7s">Total Contributions</text>
     <text class="a" x="82.5" y="142" fill="#9e9e9e" font-size="12" style="animation-delay:.8s">${esc(fmt(firstDate, true))}</text>
     <text class="a" x="82.5" y="158" fill="#9e9e9e" font-size="12" style="animation-delay:.8s">- Presente</text>
 
@@ -73,14 +73,14 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" vi
     <g transform="translate(247.5 19.5)"><rect x="-12" y="-2" width="24" height="26" fill="#0a0d12"/>
       <path transform="translate(-8 0) scale(.66)" fill="#22d3ee" d="M11.8 1.2C11 4.5 8.8 6.4 6.9 8.7 4.9 11 3.5 13.5 3.5 16.4c0 4.5 3.7 8.1 8.5 8.1s8.5-3.6 8.5-8.1c0-3.4-1.6-6-3.6-8.3-.3 2.1-1.3 3.6-2.8 4.5.4-4.1-.7-8.5-2.3-11.4zM12 21.5c-2 0-3.5-1.4-3.5-3.2 0-1.4.8-2.5 2.2-3.8.2 1.1.8 1.8 1.6 2.2.1-1 .4-1.9 1-2.7 1.4 1.4 2.2 2.8 2.2 4.3 0 1.8-1.5 3.2-3.5 3.2z"/></g>
     <text class="a" x="247.5" y="80" fill="#fefefe" font-size="28" font-weight="700" style="animation-delay:.6s">${n(current.len)}</text>
-    <text class="a" x="247.5" y="140" fill="#34d399" font-size="14" font-weight="700" style="animation-delay:.9s">Sequência Atual</text>
+    <text class="a" x="247.5" y="140" fill="#34d399" font-size="14" font-weight="700" style="animation-delay:.9s">Current Streak</text>
     <text class="a" x="247.5" y="162" fill="#9e9e9e" font-size="12" style="animation-delay:.9s">${esc(range(current))}</text>
 
     <text class="a" x="412.5" y="79" fill="#fefefe" font-size="28" font-weight="700" style="animation-delay:1.2s">${n(longest.len)}</text>
-    <text class="a" x="412.5" y="115" fill="#fefefe" font-size="14" style="animation-delay:1.3s">Maior Sequência</text>
+    <text class="a" x="412.5" y="115" fill="#fefefe" font-size="14" style="animation-delay:1.3s">Longest Streak</text>
     <text class="a" x="412.5" y="142" fill="#9e9e9e" font-size="12" style="animation-delay:1.4s">${esc(range(longest))}</text>
   </g>
-  <text x="487" y="188" text-anchor="end" fill="#4b5563" font-size="8">atualizado ${esc(stamp)}</text>
+  <text x="487" y="188" text-anchor="end" fill="#4b5563" font-size="8">updated ${esc(stamp)}</text>
 </svg>
 `;
 mkdirSync(dirname(out), { recursive: true });
